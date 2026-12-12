@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ResQLink ambulance coordination frontend demo">
+    <title>ResQLink | Emergency Response</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header class="topbar">
+        <a class="brand" href="#" aria-label="ResQLink home">
+            <span class="brand-mark">+</span><span>ResQLink</span>
+        </a>
+        <nav class="nav" aria-label="Main navigation">
+            <a href="#home">Home</a>
+            <a href="#request">Request ambulance</a>
+            <a href="#tracking">Tracking</a>
+            <a href="#about">About</a>
+        </nav>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-copy">
+                <p class="eyebrow">EMERGENCY RESPONSE PLATFORM</p>
+                <h1>Help is closer.<br><span>Every second matters.</span></h1>
+                <p class="hero-text">Request ambulance assistance and keep emergency response information in one place.</p>
+                <div class="hero-actions">
+                    <a class="button button-primary" href="#request">Request an ambulance</a>
+                    <a class="button button-outline" href="#tracking">Track a request</a>
+                </div>
+                <p class="notice">Demo interface only. This website does not dispatch real ambulances.</p>
+            </div>
+            <div class="hero-panel">
+                <div class="pulse-icon">+</div>
+                <h2>Emergency assistance</h2>
+                <p>For an immediate life-threatening emergency in India, call the official emergency number.</p>
+                <a class="button button-danger" href="tel:112">Call 112</a>
+                <small>Only use this button for a genuine emergency.</small>
+            </div>
+        </section>
+
+        <section class="section" id="request">
+            <div class="section-heading">
+                <p class="eyebrow">PATIENT SERVICES</p>
+                <h2>Request an ambulance</h2>
+                <p>Enter your details. No sample name or location is pre-filled.</p>
+            </div>
+            <form class="request-card" id="requestForm">
+                <div class="form-grid">
+                    <label>Patient name
+            <input id="patientName" name="patientName" type="text" placeholder="Enter patient name" autocomplete="name" required>
+          </label>
+                    <label>Contact number
+            <input id="phone" name="phone" type="tel" placeholder="Enter contact number" autocomplete="tel" required>
+          </label>
+                    <label class="full">Pickup location
+            <input id="pickup" name="pickup" type="text" placeholder="Enter pickup address or location" required>
+          </label>
+                    <label>Emergency type
+            <select id="emergencyType" name="emergencyType" required>
+              <option value="">Select emergency type</option>
+              <option>Medical emergency</option>
+              <option>Accident</option>
+              <option>Pregnancy</option>
+              <option>Other</option>
+            </select>
+          </label>
+                    <label>Additional information
+            <input id="details" name="details" type="text" placeholder="Optional details">
+          </label>
+                </div>
+                <div class="form-footer">
+                    <p class="form-note">Your information is used only in this local demo session.</p>
+                    <button class="button button-primary" type="submit">Submit request</button>
+                </div>
+                <div class="form-message" id="formMessage" role="status" aria-live="polite"></div>
+            </form>
+        </section>
+
+        <section class="section tracking-section" id="tracking">
+            <div class="section-heading">
+                <p class="eyebrow">REQUEST STATUS</p>
+                <h2>Ambulance tracking</h2>
+                <p>Tracking details appear here after you submit a demo request.</p>
+            </div>
+            <div class="tracking-card" id="trackingCard">
+                <div class="tracking-empty" id="trackingEmpty">
+                    <div class="map-placeholder">⌖</div>
+                    <h3>No active request</h3>
+                    <p>Submit the request form to see its demo status here.</p>
+                </div>
+                <div class="tracking-details hidden" id="trackingDetails">
+                    <div>
+                        <span class="status-pill">DEMO REQUEST CREATED</span>
+                        <h3 id="trackingTitle">Request received</h3>
+                        <p id="trackingSummary"></p>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-step active"><span>1</span>
+                            <p>Request submitted</p>
+                        </div>
+                        <div class="progress-step"><span>2</span>
+                            <p>Ambulance assigned</p>
+                        </div>
+                        <div class="progress-step"><span>3</span>
+                            <p>Arrived</p>
+                        </div>
+                    </div>
+                    <p class="demo-warning">This is a local demonstration. No ambulance has been contacted or assigned.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section feature-section" id="about">
+            <div class="section-heading">
+                <p class="eyebrow">ONE CONNECTED PLATFORM</p>
+                <h2>Designed for emergency coordination</h2>
+            </div>
+            <div class="feature-grid">
+                <article class="feature-card"><span>01</span>
+                    <h3>Patient support</h3>
+                    <p>A simple request form with clear emergency information.</p>
+                </article>
+                <article class="feature-card"><span>02</span>
+                    <h3>Ambulance coordination</h3>
+                    <p>A foundation for dispatch and fleet-management workflows.</p>
+                </article>
+                <article class="feature-card"><span>03</span>
+                    <h3>Hospital readiness</h3>
+                    <p>A future-ready place to connect hospitals and incoming cases.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <a class="brand" href="#"><span class="brand-mark">+</span><span>ResQLink</span></a>
+        <p>Emergency response coordination concept · Frontend demonstration</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
